@@ -72,7 +72,7 @@ public class AddProductSteps {
         assertTrue(addProductToCart.verifyCartPageQuantities(expected),
                 "Cart page quantities do not match selected products");
 
-        log.info("✅ All items added to cart successfully (expected={})", expected);
+        log.info("All items added to cart successfully (expected={})", expected);
     }
 
     @Then("^Delete product(?:s)? from cart$")
@@ -88,6 +88,6 @@ public class AddProductSteps {
     public void checkIfTheCartIsEmpty() throws IOException {
 
         deleteProductFromCart.isCartNotEmpty();
-        log.info("✅ Cart is empty validation passed");
+        log.info("Cart is empty validation passed");
     }
 }

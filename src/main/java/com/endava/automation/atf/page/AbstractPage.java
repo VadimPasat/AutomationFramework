@@ -40,14 +40,14 @@ public abstract class AbstractPage {
         if (folderName == null) {
             folderName = DataGenerator.folderNameGenerator();
             ctx.set(FOLDER_KEY, folderName);
-            log.info("📁 Screenshot folder created for scenario: {}", folderName);
+            log.info("Screenshot folder created for scenario: {}", folderName);
         } else {
-            log.info("📁 Reusing existing screenshot folder: {}", folderName);
+            log.info("Reusing existing screenshot folder: {}", folderName);
         }
 
         this.folder = folderName;
 
-        log.debug("✅ AbstractPage initialized with folder: {}", folder);
+        log.debug("AbstractPage initialized with folder: {}", folder);
     }
 
     public WebDriver getDriver() {

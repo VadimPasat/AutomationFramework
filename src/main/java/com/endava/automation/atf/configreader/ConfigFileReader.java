@@ -67,7 +67,6 @@ public class ConfigFileReader {
     }
 
     // ================= DRIVER =================
-
     public String getDriverPath() {
         String driverPath = properties.getProperty("driverPath");
 
@@ -132,6 +131,34 @@ public class ConfigFileReader {
     public boolean confirmScreenShot() {
         return Boolean.parseBoolean(
                 properties.getProperty("takeScreenShot", "true").trim()
+        );
+    }
+
+    public boolean isParallelExecution() {
+
+        return Boolean.parseBoolean(
+                properties.getProperty(
+                        "parallel.execution",
+                        "true"
+                )
+        );
+    }
+
+    public int getThreadCount() {
+
+        boolean parallel =
+                isParallelExecution();
+
+        if (!parallel) {
+
+            return 1;
+        }
+
+        return Integer.parseInt(
+                properties.getProperty(
+                        "thread.count",
+                        "4"
+                )
         );
     }
 }

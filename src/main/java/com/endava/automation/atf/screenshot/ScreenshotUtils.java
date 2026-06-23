@@ -21,7 +21,8 @@ public final class ScreenshotUtils {
     private static final ConfigFileReader CONFIG =
             FileReaderManager.getInstance().getConfigFileReader();
 
-    private ScreenshotUtils() {}
+    private ScreenshotUtils() {
+    }
 
     public static Path takeScreenshot(String folder,
                                       WebDriver driver,
@@ -52,9 +53,7 @@ public final class ScreenshotUtils {
     public static Path takeFullPageScreenshot(String folder,
                                               WebDriver driver,
                                               String customName) {
-
         if (!CONFIG.confirmScreenShot()) return null;
-
         try {
             String name = (customName != null && !customName.isBlank())
                     ? "FULL_" + customName

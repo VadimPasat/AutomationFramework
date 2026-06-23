@@ -4,6 +4,7 @@ import com.endava.automation.atf.context.ScenarioContext;
 import com.endava.automation.atf.manager.DriverFactory;
 import com.endava.automation.atf.manager.FileReaderManager;
 import com.endava.automation.atf.utils.AllureSetup;
+import com.endava.automation.atf.utils.JUnitPropertiesManager;
 import io.cucumber.java.Before;
 import io.restassured.RestAssured;
 import io.restassured.builder.RequestSpecBuilder;
@@ -71,12 +72,12 @@ public class BeforeHook {
     @Before(order = 1)
     public void setupAllureFiles() {
 
-        log.info("🚀 Initializing Allure (centralized setup)...");
+        log.info("Initializing Allure (centralized setup)...");
 
-        // ✅ SINGLE ENTRY POINT (NO DUPLICATION)
+        //SINGLE ENTRY POINT (NO DUPLICATION)
         AllureSetup.init();
 
-        log.info("✅ Allure setup complete");
+        log.info("Allure setup complete");
     }
 
     @Before(order = 0)

@@ -26,24 +26,19 @@ public class ApiGetRequestSteps {
     public void setUserAPIEndpoint() {
 
         ScenarioContext ctx = ScenarioContext.get();
-
         this.endpoint = ctx.get(BASE_URL_KEY, String.class);
-
         assertNotNull(endpoint,
                 "BASE_URL is missing in ScenarioContext. Check BeforeHook @API initialization.");
-
-        log.info("✅ API endpoint loaded from configuration: {}", endpoint);
+        log.info("API endpoint loaded from configuration: {}", endpoint);
     }
 
     @When("I make a GET request to the endpoint")
     public void makeGETRequestToEndpoint() {
 
         assertNotNull(endpoint, "Endpoint is null. Step 'Given a user API endpoint' did not run?");
-
         response = given()
                 .get(endpoint + "/users");
-
-        log.info("✅ GET request executed → {}/users", endpoint);
+        log.info("GET request executed → {}/users", endpoint);
 }
 
     @Then("the response status code should be {int}")
@@ -55,7 +50,7 @@ public class ApiGetRequestSteps {
         assertEquals(expectedStatusCode, actualStatusCode,
                 "Unexpected status code returned by API");
 
-        log.info("✅ Status code verified → {}", actualStatusCode);
+        log.info("Status code verified → {}", actualStatusCode);
     }
 
     @Then("the response body should contain user data")
@@ -67,7 +62,7 @@ public class ApiGetRequestSteps {
 
         assertFalse(responseBody.isEmpty(), "Response body is empty");
 
-        log.info("✅ Response body contains user data");
+        log.info("Response body contains user data");
         log.debug("📄 Full response body:\n{}", responseBody);
     }
 }

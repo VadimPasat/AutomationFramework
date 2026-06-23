@@ -16,7 +16,8 @@ import java.util.Objects;
 @Log4j2
 public final class ScreenShot {
 
-    private ScreenShot() {}
+    private ScreenShot() {
+    }
 
     public static Path makeScreenShot(ScreenshotType type,
                                       WebDriver driver,
@@ -29,13 +30,8 @@ public final class ScreenShot {
 
         try {
             Path path = switch (type) {
-
-                case SCREENSHOT ->
-                        ScreenshotUtils.takeScreenshot(folderName, driver, customName);
-
-                case FULL_PAGE ->
-                        ScreenshotUtils.takeFullPageScreenshot(folderName, driver, customName);
-
+                case SCREENSHOT -> ScreenshotUtils.takeScreenshot(folderName, driver, customName);
+                case FULL_PAGE -> ScreenshotUtils.takeFullPageScreenshot(folderName, driver, customName);
                 case BORDERED_ELEMENT -> {
                     if (element == null) {
                         throw new IllegalArgumentException("Element is null");
@@ -43,11 +39,9 @@ public final class ScreenShot {
                     yield ScreenshotUtils.takeElementScreenshot(folderName, driver, element, customName);
                 }
             };
-
             if (path != null) {
                 attachSafely(path, type, folderName, customName);
             }
-
             return path;
 
         } catch (Exception e) {
@@ -64,7 +58,7 @@ public final class ScreenShot {
         try {
             AllureLifecycle lifecycle = Allure.getLifecycle();
 
-            // 🔥 CRITICAL FIX: check if test case is active
+            //Check if test case is active
             if (lifecycle == null) {
                 log.warn("Allure lifecycle is null → skipping attachment");
                 return;
