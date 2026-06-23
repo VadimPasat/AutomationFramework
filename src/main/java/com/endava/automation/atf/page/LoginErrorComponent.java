@@ -18,7 +18,7 @@ public class LoginErrorComponent {
     public LoginErrorComponent(WebDriver driver) {
         this.driver = driver;
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        PageFactory.initElements(driver, this); // 🔥 PUT IT HERE
+        PageFactory.initElements(driver, this);
     }
 
     @FindBy(css = ".error-message-container h3[data-test='error']")

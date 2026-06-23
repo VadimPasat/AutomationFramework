@@ -30,7 +30,7 @@ public class AddProductToCart extends AbstractPage {
     private WebElement cartBadge; // absent when 0 items
 
     // Cart header
-    @FindBy(xpath = "//*[normalize-space()='Your Cart']")
+    @FindBy(css = "[data-test='title']")
     private WebElement cartHeader;
 
     // Quantity cells in cart page
@@ -59,7 +59,6 @@ public class AddProductToCart extends AbstractPage {
         if (requestedCount <= 0) {
             throw new IllegalArgumentException("requestedCount must be > 0");
         }
-
         // Wait for inventory to be present
         wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(INVENTORY_CARDS));
 
@@ -166,6 +165,7 @@ public class AddProductToCart extends AbstractPage {
         }
         return ok;
     }
+
     @Step("Get the product name")
     private String getProductNameFromCard(WebElement card) {
         try {

@@ -37,7 +37,6 @@ public class LogInLogOutSteps {
 
     @Given("{} logs in")
     public void login(Users user) throws IOException {
-
         UserLoginPage loginPage = new UserLoginPage(driver);
 
         String folderPath = loginPage.getFolder();
@@ -49,7 +48,6 @@ public class LogInLogOutSteps {
                 .getBaseUrl();
 
         driver.get(baseUrl);
-
         loginPage.login(user);
 
         ctx.set(LOGIN_PAGE_KEY, loginPage);
@@ -58,13 +56,11 @@ public class LogInLogOutSteps {
 
     @Then("Home page is displayed")
     public void homePageIsDisplayed() {
-
         UserHomePage homePage = new UserHomePage(driver);
-
         assertTrue(homePage.isPageLoaded(), "Expected Home page, but login failed");
 
         ctx.set(HOME_PAGE_KEY, homePage);
-        log.info("✅ Home page is displayed");
+        log.info("Home page is displayed");
     }
 
     @Then("Error message is displayed")
@@ -77,12 +73,11 @@ public class LogInLogOutSteps {
         log.info("Captured error message: [{}]", text);
         assertTrue(text.contains("Epic sadface"),
                 "Unexpected error message: " + text);
-        log.info("✅ Error message validation passed");
+        log.info("Error message validation passed");
     }
 
     @And("{} logs out")
     public void logout(Users user) {
-
         UserHomePage homePage = ctx.get(HOME_PAGE_KEY, UserHomePage.class);
         assertNotNull(homePage, "HomePage not found in context");
         UserLoginPage loginPage = homePage.logout();

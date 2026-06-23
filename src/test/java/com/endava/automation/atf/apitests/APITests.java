@@ -48,7 +48,6 @@ public class APITests {
     void getTest() {
         Response response =
                 given()
-                        .header("x-api-key", API_KEY)
                         .contentType(ContentType.JSON)
                         .when()
                         .get("/users?page=2");

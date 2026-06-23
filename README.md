@@ -32,7 +32,7 @@ Maintain clean and reusable test architecture
 Component	Technology
 Language	Java
 Build	Maven
-UI	Selenium / Playwright
+UI	Selenium
 API	RestAssured
 Reporting	Allure
 Runner	TestNG / JUnit
@@ -51,13 +51,17 @@ mvn test -Pui-tests
 # API tests
 mvn test -Papi-tests
 # All tests
-mvn test -Pall-tests
+mvn test -Pall-tests OR mvn clean test -Pall-tests
 
 📊 Reporting
 # Generate Allure report
 allure generate target/allure-results -o target/allure-report --clean
+or
+allure generate target/allure-results --clean -o target/allure-report
 # Open report
 allure open target/allure-report
+# Run all tests and generate report in one command
+.\run-allure.ps1
 
 /docs/images/allure-report.png
 🔄 CI/CD

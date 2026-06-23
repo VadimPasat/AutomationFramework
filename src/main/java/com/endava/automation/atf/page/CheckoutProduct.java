@@ -1,6 +1,5 @@
 package com.endava.automation.atf.page;
 
-
 import com.endava.automation.atf.datagenerator.DataGenerator;
 import com.endava.automation.atf.utils.AllureUtils;
 import io.qameta.allure.Step;
@@ -26,34 +25,34 @@ public class CheckoutProduct extends AbstractPage {
     private final String folder = DataGenerator.folderNameGenerator();
     String filePath = "src/main/resources/CheckOutInformation.csv";
 
-    @FindBy(xpath = "//*[@id=\"header_container\"]/div[1]/div[2]/div")
+    @FindBy(css = ".primary_header")
     private WebElement AppLogo;
 
-    @FindBy(xpath = "//*[@id=\"checkout_summary_container\"]/div/div[2]/div[1]")
+    @FindBy(css = ".summary_info_label")
     private WebElement PaymentInformation;
 
-    @FindBy(xpath = "//*[@id=\"checkout_complete_container\"]/h2")
+    @FindBy(css = "h2[data-test='complete-header']")
     private WebElement CheckoutCompleted;
 
     @FindBy(id = "checkout")
     private WebElement checkoutButton;
 
-    @FindBy(xpath = "//*[@id=\"continue\"]")
+    @FindBy(id = "continue")
     private WebElement ContinueButton;
 
-    @FindBy(xpath = "//*[@id=\"finish\"]")
+    @FindBy(id = "finish")
     private WebElement FinishButton;
 
-    @FindBy(xpath = "//*[@id=\"back-to-products\"]")
+    @FindBy(id = "back-to-products")
     private WebElement BackHomeButton;
 
-    @FindBy(xpath = "//*[@id=\"first-name\"]")
+    @FindBy(id = "first-name")
     private WebElement firstNameForm;
 
-    @FindBy(xpath = "//*[@id=\"last-name\"]")
+    @FindBy(id = "last-name")
     private WebElement lastNameForm;
 
-    @FindBy(xpath = "//*[@id=\"postal-code\"]")
+    @FindBy(id = "postal-code")
     private WebElement postalCodeForm;
 
     public CheckoutProduct(WebDriver driver) throws IOException {
@@ -95,6 +94,7 @@ public class CheckoutProduct extends AbstractPage {
         postalCodeForm.sendKeys(randomIndex.get(2));
         log.info("Fill the Post Code with the value:" + randomIndex.get(2));
     }
+
     @Step("Finish checkout")
     public void finishCheckout() throws InterruptedException, IOException {
         wait.until(ExpectedConditions.elementToBeClickable(ContinueButton));

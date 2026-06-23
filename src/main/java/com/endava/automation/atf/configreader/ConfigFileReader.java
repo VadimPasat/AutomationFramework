@@ -67,7 +67,6 @@ public class ConfigFileReader {
     }
 
     // ================= DRIVER =================
-
     public String getDriverPath() {
         String driverPath = properties.getProperty("driverPath");
 
