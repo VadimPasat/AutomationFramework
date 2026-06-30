@@ -26,10 +26,7 @@ public final class AllureEnvironmentWriter {
             Properties properties =
                     new Properties();
 
-            // =====================================================
             // FRAMEWORK CONFIGURATION
-            // =====================================================
-
             properties.setProperty(
                     "Browser",
                     systemOrConfig(
@@ -48,7 +45,7 @@ public final class AllureEnvironmentWriter {
 
             properties.setProperty(
                     "Base URL",
-                    config.getBaseUrl()
+                    config.getBaseUiUrl()
             );
 
             properties.setProperty(
@@ -66,10 +63,7 @@ public final class AllureEnvironmentWriter {
                     String.valueOf(config.getImplicitlyWait())
             );
 
-            // =====================================================
             // EXECUTION METADATA
-            // =====================================================
-
             properties.setProperty(
                     "Tester",
                     systemOrConfig(
@@ -102,10 +96,7 @@ public final class AllureEnvironmentWriter {
                     )
             );
 
-            // =====================================================
             // SYSTEM INFORMATION
-            // =====================================================
-
             properties.setProperty(
                     "OS",
                     System.getProperty("os.name")
@@ -121,10 +112,7 @@ public final class AllureEnvironmentWriter {
                     System.getProperty("user.name")
             );
 
-            // =====================================================
             // WRITE FILE
-            // =====================================================
-
             File envFile =
                     new File(RESULTS + "/environment.properties");
 
@@ -145,11 +133,10 @@ public final class AllureEnvironmentWriter {
         }
     }
 
-    /**
-     * Priority:
-     * 1. JVM parameter (-D)
-     * 2. Config value
-     */
+
+    //Priority:
+    // 1.JVM parameter (-D)
+    // 2. Config value
     private static String systemOrConfig(
             String systemKey,
             String configValue

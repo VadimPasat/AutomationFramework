@@ -1,7 +1,11 @@
 package com.endava.automation.atf.apitests;
 
+import com.endava.automation.atf.context.ScenarioContext;
 import io.cucumber.java.en.*;
+import io.restassured.response.Response;
 import lombok.extern.log4j.Log4j2;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @Log4j2
 public class ApiCombinedRequestsSteps {

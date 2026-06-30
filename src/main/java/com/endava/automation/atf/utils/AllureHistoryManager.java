@@ -58,7 +58,7 @@ public final class AllureHistoryManager {
 
             if (!source.exists()) {
 
-                log.warn("No report history found");
+                log.info("No report history found (this is normal for first test run)");
 
                 return;
             }
@@ -69,7 +69,7 @@ public final class AllureHistoryManager {
 
             FileUtils.copyDirectory(source, destination);
 
-            log.info("Allure history saved");
+            log.info("Allure history saved successfully to: {}", HISTORY_STORAGE);
 
         } catch (Exception e) {
             log.error("Failed saving Allure history", e);

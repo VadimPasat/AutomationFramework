@@ -63,11 +63,11 @@ public class AddProductSteps {
         Integer expected = ctx.get(SELECTED_COUNT_KEY, Integer.class);
         assertNotNull(expected, "selectedCount was not stored. Did 'Select random products' run?");
 
-        int badgeCount = addProductToCart.getNumberOfItems();
+        int badgeCount = addProductToCart.getBadgeCount();
         assertEquals(expected, badgeCount, "Badge count mismatch");
 
-        int cartCount = addProductToCart.getNumberOfItems();
-        assertEquals(expected, cartCount, "Cart items count mismatch");
+        int cartItemsCount = addProductToCart.getNumberOfItems();
+        assertEquals(expected, cartItemsCount, "Cart items count mismatch");
 
         assertTrue(addProductToCart.verifyCartPageQuantities(expected),
                 "Cart page quantities do not match selected products");

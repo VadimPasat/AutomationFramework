@@ -6,7 +6,6 @@ import com.endava.automation.atf.manager.FileReaderManager;
 import com.endava.automation.atf.page.LoginErrorComponent;
 import com.endava.automation.atf.page.UserHomePage;
 import com.endava.automation.atf.page.UserLoginPage;
-import com.endava.automation.atf.screenshot.CreateFolder;
 import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.WebDriver;
 import io.cucumber.java.en.And;
@@ -21,7 +20,6 @@ import static org.junit.jupiter.api.Assertions.*;
 public class LogInLogOutSteps {
 
     private static final String DRIVER_KEY = "driver";
-    private static final String FOLDER_KEY = "folderPath";
     private static final String HOME_PAGE_KEY = "homePage";
     private static final String LOGIN_PAGE_KEY = "loginPage";
 
@@ -39,13 +37,10 @@ public class LogInLogOutSteps {
     public void login(Users user) throws IOException {
         UserLoginPage loginPage = new UserLoginPage(driver);
 
-        String folderPath = loginPage.getFolder();
-        CreateFolder.createFolder(folderPath);
-        ctx.set(FOLDER_KEY, folderPath);
 
         String baseUrl = FileReaderManager.getInstance()
                 .getConfigFileReader()
-                .getBaseUrl();
+                .getBaseUiUrl();
 
         driver.get(baseUrl);
         loginPage.login(user);

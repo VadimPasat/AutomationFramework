@@ -22,40 +22,27 @@ public final class JUnitPropertiesManager {
         int threadCount =
                 cfg.getThreadCount();
 
-        // =================================================
         // ENABLE / DISABLE PARALLEL EXECUTION
-        // =================================================
-
         System.setProperty(
                 "cucumber.execution.parallel.enabled",
                 String.valueOf(parallelExecution)
         );
 
-        // =================================================
         // PARALLEL STRATEGY
-        // =================================================
-
         System.setProperty(
                 "cucumber.execution.parallel.config.strategy",
                 "fixed"
         );
 
-        // =================================================
         // THREAD COUNT
-        // =================================================
-
         System.setProperty(
                 "cucumber.execution.parallel.config.fixed.parallelism",
                 String.valueOf(threadCount)
         );
 
-        // =================================================
         // EXECUTION MODE
-        // =================================================
         // parallel     -> scenarios/features run in parallel
         // same_thread  -> sequential execution
-        // =================================================
-
         System.setProperty(
                 "cucumber.execution.execution-mode.scenario",
                 parallelExecution
@@ -63,12 +50,9 @@ public final class JUnitPropertiesManager {
                         : "same_thread"
         );
 
-        // =================================================
         // OPTIONAL:
         // Scenario-level parallel execution
         // Uncomment if needed later
-        // =================================================
-
         /*
         System.setProperty(
                 "cucumber.execution.execution-mode.scenario",
@@ -78,29 +62,23 @@ public final class JUnitPropertiesManager {
         );
         */
 
-        // =================================================
         // JUNIT PARALLEL EXECUTION
-        // =================================================
-
         System.setProperty(
                 "junit.jupiter.execution.parallel.enabled",
                 String.valueOf(parallelExecution)
         );
 
-        // =================================================
         // LOG CONFIGURATION
-        // =================================================
-
         log.info("""
-                
-                =====================================================
-                JUNIT / CUCUMBER PARALLEL CONFIGURATION
-                =====================================================
-                Parallel Execution : {}
-                Thread Count       : {}
-                Execution Mode     : {}
-                =====================================================
-                """,
+                        
+                        =====================================================
+                        JUNIT / CUCUMBER PARALLEL CONFIGURATION
+                        =====================================================
+                        Parallel Execution : {}
+                        Thread Count       : {}
+                        Execution Mode     : {}
+                        =====================================================
+                        """,
                 parallelExecution,
                 threadCount,
                 parallelExecution

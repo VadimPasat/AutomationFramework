@@ -18,14 +18,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class APITests {
 
     private static final String API_KEY =
-            System.getenv().getOrDefault("REQRES_API_KEY", ""); // ✅ FIXED
+            System.getenv().getOrDefault("REQRES_API_KEY", ""); //FIXED
 
 
     private static final String BASE_URL = System.getenv("BASE_URL") != null
             ? System.getenv("BASE_URL")
             : FileReaderManager.getInstance()
-              .getConfigFileReader()
-              .getBaseApiUrl();
+            .getConfigFileReader()
+            .getBaseApiUrl();
 
 
     private static final Random RANDOM = new Random();
@@ -49,10 +49,12 @@ public class APITests {
         Response response =
                 given()
                         .contentType(ContentType.JSON)
+                        .log().all()  // Log request
                         .when()
                         .get("/users?page=2");
         assertEquals(
                 200, response.statusCode());
+        response.then().log().all();  // Log response
         System.out.println(response.prettyPrint());
     }
 
@@ -61,18 +63,20 @@ public class APITests {
         int randomNumber = RANDOM.nextInt(10) + 1;
 
         given()
+                .log().all()  // Log request
                 .when()
                 .filter(new AllureRestAssured())
                 .get("/users?page=" + randomNumber)
                 .then()
                 .statusCode(200)
-                .log().all();
+                .log().all();  // Log response
 
     }
 
     @Test
     void postTest() {
         given()
+                .log().all()  // Log request
                 .body("""
                         {
                           "name": "morpheus",
@@ -83,7 +87,7 @@ public class APITests {
                 .post("/users")
                 .then()
                 .statusCode(201)
-                .log().all();
+                .log().all();  // Log response
     }
 
     @Test
@@ -91,6 +95,7 @@ public class APITests {
         int randomNumber = RANDOM.nextInt(10) + 1;
 
         given()
+                .log().all()  // Log request
                 .body("""
                         {
                           "name": "morpheus",
@@ -101,17 +106,19 @@ public class APITests {
                 .put("/users/" + randomNumber)
                 .then()
                 .statusCode(200)
-                .log().all();
+                .log().all();  // Log response
     }
 
     @Test
     void deleteTest() {
         int randomNumber = RANDOM.nextInt(10) + 1;
 
-        when()
+        given()
+                .log().all()  // Log request
+                .when()
                 .delete("/users/" + randomNumber)
                 .then()
                 .statusCode(204)
-                .log().all();
+                .log().all();  // Log response
     }
 }

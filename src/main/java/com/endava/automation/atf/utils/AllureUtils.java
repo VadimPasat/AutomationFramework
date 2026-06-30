@@ -21,10 +21,7 @@ public final class AllureUtils {
 
     private AllureUtils() { }
 
-    // ========================================================================
-    // ✅ API ATTACHMENTS
-    // ========================================================================
-
+    // API ATTACHMENTS
     public static void attachRequest(String name, String requestBody) {
         if (requestBody == null) return;
         Allure.addAttachment(name + " - Request", "application/json",
@@ -62,9 +59,7 @@ public final class AllureUtils {
                 new ByteArrayInputStream(html.getBytes(StandardCharsets.UTF_8)), ".html");
     }
 
-    // ========================================================================
-    // ✅ SCREENSHOT ATTACHMENTS
-    // ========================================================================
+    // SCREENSHOT ATTACHMENTS
 
     public static void attachScreenshot(WebDriver driver, String name) {
         if (driver == null) {
@@ -76,7 +71,7 @@ public final class AllureUtils {
             byte[] bytes = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
             Allure.addAttachment(name, "image/png", new ByteArrayInputStream(bytes), ".png");
         } catch (Exception e) {
-            log.error("❌ Failed to attach screenshot", e);
+            log.error("Failed to attach screenshot", e);
         }
     }
 
@@ -87,7 +82,7 @@ public final class AllureUtils {
             byte[] bytes = element.getScreenshotAs(OutputType.BYTES);
             Allure.addAttachment(name, "image/png", new ByteArrayInputStream(bytes), ".png");
         } catch (Exception e) {
-            log.error("❌ Failed to attach element screenshot", e);
+            log.error("Failed to attach element screenshot", e);
         }
     }
 
@@ -109,7 +104,7 @@ public final class AllureUtils {
                     new ByteArrayInputStream(baos.toByteArray()), ".png");
 
         } catch (Exception e) {
-            log.error("❌ Failed to attach full page screenshot", e);
+            log.error("Failed to attach full page screenshot", e);
         }
     }
 

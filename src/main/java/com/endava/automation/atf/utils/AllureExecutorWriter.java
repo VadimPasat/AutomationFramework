@@ -57,10 +57,7 @@ public final class AllureExecutorWriter {
         }
     }
 
-    // =====================================================
     // LOCAL EXECUTION
-    // =====================================================
-
     private static String buildLocalExecutorJson() {
 
         return """
@@ -73,10 +70,7 @@ public final class AllureExecutorWriter {
                 """;
     }
 
-    // =====================================================
     // JENKINS EXECUTION
-    // =====================================================
-
     private static String buildCiExecutorJson() {
 
         String buildNumber =
@@ -95,16 +89,16 @@ public final class AllureExecutorWriter {
                 );
 
         return String.format("""
-                {
-                  "name": "Jenkins",
-                  "type": "jenkins",
-                  "buildOrder": %s,
-                  "buildName": "Build #%s",
-                  "buildUrl": "%s",
-                  "reportUrl": "%s",
-                  "reportName": "%s"
-                }
-                """,
+                        {
+                          "name": "Jenkins",
+                          "type": "jenkins",
+                          "buildOrder": %s,
+                          "buildName": "Build #%s",
+                          "buildUrl": "%s",
+                          "reportUrl": "%s",
+                          "reportName": "%s"
+                        }
+                        """,
                 buildNumber,
                 buildNumber,
                 buildUrl,
@@ -113,20 +107,14 @@ public final class AllureExecutorWriter {
         );
     }
 
-    // =====================================================
     // EXECUTION TYPE
-    // =====================================================
-
     private static boolean isCiExecution() {
 
         return System.getenv("JENKINS_URL") != null
                 || System.getenv("BUILD_NUMBER") != null;
     }
 
-    // =====================================================
     // ENVIRONMENT VARIABLE
-    // =====================================================
-
     private static String env(
             String key,
             String defaultValue

@@ -28,8 +28,12 @@ public class UserHomePage extends AbstractPage {
         super(driver);
     }
 
+    @Step("Verify home page is loaded")
     public boolean isPageLoaded() {
         try {
+            // Wait for page to fully load
+            waitForPageFullyLoaded();
+
             return wait
                     .until(ExpectedConditions.visibilityOf(pageTitle))
                     .isDisplayed();
@@ -38,12 +42,13 @@ public class UserHomePage extends AbstractPage {
             log.warn("Home page not loaded", e);
             return false;
         }
-
     }
 
+    @Step("Logout from application")
     public UserLoginPage logout() {
         wait.until(ExpectedConditions.elementToBeClickable(menuButton)).click();
         wait.until(ExpectedConditions.elementToBeClickable(logoutButton)).click();
+        log.info("User logged out successfully");
         return new UserLoginPage(driver);
     }
 }

@@ -5,7 +5,7 @@ import com.endava.automation.atf.configreader.ConfigFileReader;
 public class FileReaderManager {
 
     private static final FileReaderManager FILE_READER_MANAGER = new FileReaderManager();
-    private static ConfigFileReader configFileReader;
+    private static volatile ConfigFileReader configFileReader;
 
     private FileReaderManager() {
     }
@@ -14,8 +14,19 @@ public class FileReaderManager {
         return FILE_READER_MANAGER;
     }
 
+    //Thread-safe double-checked locking pattern for ConfigFileReader singleton.
+    //Ensures only one instance is created even in parallel execution.
     public ConfigFileReader getConfigFileReader() {
-        return (configFileReader == null) ? new ConfigFileReader() : configFileReader;
+        ConfigFileReader result = configFileReader;
+        if (result == null) {
+            synchronized (FileReaderManager.class) {
+                result = configFileReader;
+                if (result == null) {
+                    configFileReader = result = new ConfigFileReader();
+                }
+            }
+        }
+        return result;
     }
 }
 

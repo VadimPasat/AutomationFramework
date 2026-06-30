@@ -3,6 +3,7 @@ package com.endava.automation.atf.manager;
 import com.endava.automation.atf.constant.DriverType;
 import io.github.bonigarcia.wdm.WebDriverManager;
 import lombok.extern.log4j.Log4j2;
+import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -17,6 +18,7 @@ import java.util.Map;
 @Log4j2
 public class DriverFactory {
 
+    private static final DriverFactory INSTANCE = new DriverFactory();
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
 
     private final DriverType driverType;
@@ -24,12 +26,16 @@ public class DriverFactory {
     private final boolean maximizeWindow;
     private final long implicitWaitSeconds;
 
-    public DriverFactory() {
+    private DriverFactory() {
         var cfg = FileReaderManager.getInstance().getConfigFileReader();
         driverType = cfg.getBrowser();
         headless = cfg.getHeadLessMode();
         maximizeWindow = cfg.getWindowMaximize();
         implicitWaitSeconds = cfg.getImplicitlyWait();
+    }
+
+    public static DriverFactory getInstance() {
+        return INSTANCE;
     }
 
     public WebDriver getDriver() {
@@ -38,9 +44,38 @@ public class DriverFactory {
         if (!isAlive(driver)) {
             log.info("Creating new driver for thread: {}", Thread.currentThread().getName());
             DRIVER.remove();
-            driver = createDriver();
-            configureDriver(driver);
-            DRIVER.set(driver);
+
+            // Retry driver creation up to 3 times
+            int maxRetries = 3;
+            int attempt = 0;
+            Exception lastException = null;
+
+            while (attempt < maxRetries) {
+                try {
+                    driver = createDriver();
+                    configureDriver(driver);
+                    DRIVER.set(driver);
+                    log.info("Driver created successfully on attempt {}", attempt + 1);
+                    return driver;
+                } catch (Exception e) {
+                    attempt++;
+                    lastException = e;
+                    log.warn("Driver creation failed (attempt {}/{}): {}",
+                        attempt, maxRetries, e.getMessage());
+
+                    if (attempt < maxRetries) {
+                        try {
+                            Thread.sleep(2000); // Wait 2 seconds before retry
+                        } catch (InterruptedException ie) {
+                            Thread.currentThread().interrupt();
+                        }
+                    }
+                }
+            }
+
+            // All retries failed
+            log.error("Failed to create driver after {} attempts", maxRetries);
+            throw new RuntimeException("Could not create WebDriver after " + maxRetries + " attempts", lastException);
         }
         return driver;
     }
@@ -89,6 +124,19 @@ public class DriverFactory {
 
         ChromeOptions options = new ChromeOptions();
 
+        // Page load strategy
+        String strategyStr = FileReaderManager.getInstance()
+                .getConfigFileReader()
+                .getPageLoadStrategy();
+        try {
+            PageLoadStrategy strategy = PageLoadStrategy.valueOf(strategyStr);
+            options.setPageLoadStrategy(strategy);
+            log.info("Using PageLoadStrategy: {}", strategy);
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid PageLoadStrategy: {}, using NORMAL", strategyStr);
+            options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+        }
+
         if (headless)
             options.addArguments("--headless=new", "--disable-gpu");
 
@@ -104,14 +152,50 @@ public class DriverFactory {
 
     private WebDriver createFirefox() {
         log.info("Starting FirefoxDriver...");
-        WebDriverManager.firefoxdriver().setup();
+
+        try {
+            WebDriverManager.firefoxdriver().setup();
+        } catch (Exception e) {
+            log.error("Failed to setup Firefox driver via WebDriverManager", e);
+            throw new RuntimeException("Firefox driver setup failed. Please check Firefox installation.", e);
+        }
 
         FirefoxOptions options = new FirefoxOptions();
 
-        if (headless)
-            options.addArguments("--headless");
+        // Page load strategy
+        String strategyStr = FileReaderManager.getInstance()
+                .getConfigFileReader()
+                .getPageLoadStrategy();
+        try {
+            PageLoadStrategy strategy = PageLoadStrategy.valueOf(strategyStr);
+            options.setPageLoadStrategy(strategy);
+            log.info("Using PageLoadStrategy: {}", strategy);
+        } catch (IllegalArgumentException e) {
+            log.warn("Invalid PageLoadStrategy: {}, using NORMAL", strategyStr);
+            options.setPageLoadStrategy(PageLoadStrategy.NORMAL);
+        }
 
-        return new FirefoxDriver(options);
+        // Headless mode with improved options
+        if (headless) {
+            options.addArguments("--headless");
+            options.addArguments("--width=1920");
+            options.addArguments("--height=1080");
+        }
+
+        // Additional Firefox preferences for stability
+        options.setAcceptInsecureCerts(true);
+        options.addPreference("dom.webdriver.enabled", false);
+        options.addPreference("useAutomationExtension", false);
+
+        log.info("Firefox options configured: headless={}, pageLoadStrategy={}", headless, strategyStr);
+
+        try {
+            return new FirefoxDriver(options);
+        } catch (Exception e) {
+            log.error("Failed to create FirefoxDriver. Error: {}", e.getMessage());
+            log.error("Please check: 1) Firefox is installed, 2) GeckoDriver is compatible, 3) Try Chrome instead");
+            throw new RuntimeException("Firefox driver creation failed. Consider switching to Chrome in config.properties", e);
+        }
     }
 
     private void configureDriver(WebDriver driver) {

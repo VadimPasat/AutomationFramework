@@ -36,14 +36,12 @@ public class CheckoutSteps {
         log.info("Checkout button pressed");
     }
 
-    @Step("Fill checkout information fields")
     @And("Fill checkout information fields")
     public void fillCheckoutFields() throws InterruptedException, IOException {
         checkoutProduct.fillFormFromCSV();
         log.info("Checkout information fields filled");
     }
 
-    @Step("Finish checkout")
     @Then("Finish checkout")
     public void finishCheckout() throws InterruptedException, IOException {
         checkoutProduct.finishCheckout();

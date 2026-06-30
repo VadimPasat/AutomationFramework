@@ -1,5 +1,6 @@
 package com.endava.automation.atf.page;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -24,6 +25,7 @@ public class LoginErrorComponent {
     @FindBy(css = ".error-message-container h3[data-test='error']")
     private WebElement errorMessage;
 
+    @Step("Check if the login error message is displayed")
     public boolean isDisplayed() {
         try {
             return wait.until(ExpectedConditions.visibilityOf(errorMessage)).isDisplayed();

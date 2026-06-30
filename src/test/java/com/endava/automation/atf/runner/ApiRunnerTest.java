@@ -26,12 +26,11 @@ import static io.cucumber.junit.platform.engine.Constants.*;
         value = "pretty, io.qameta.allure.cucumber7jvm.AllureCucumber7Jvm"
 )
 
-// ✅ REQUIRED for Allure report to be generated correctly
+//REQUIRED for Allure report to be generated correctly
 @ConfigurationParameter(
         key = "allure.results.directory",
         value = "target/allure-results"
 )
-
 
 public class ApiRunnerTest {
 
