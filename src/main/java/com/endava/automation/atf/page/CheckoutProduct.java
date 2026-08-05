@@ -59,7 +59,7 @@ public class CheckoutProduct extends AbstractPage {
         super(driver);
     }
 
-    @Step("User is pressing on checkout button")
+    @Step("Press the checkout button")
     public void checkoutButton() throws InterruptedException, IOException {
         wait.until(ExpectedConditions.elementToBeClickable(checkoutButton));
         checkoutButton.click();
@@ -67,7 +67,8 @@ public class CheckoutProduct extends AbstractPage {
         log.info("Checkout button was successfully pressed");
     }
 
-    @Step("User is filling up the form for checkout")
+
+    @Step("Fill the checkout form with random data from CSV file")
     public void fillFormFromCSV() throws IOException, InterruptedException {
         List<List<String>> records = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
@@ -95,7 +96,7 @@ public class CheckoutProduct extends AbstractPage {
         log.info("Fill the Post Code with the value:" + randomIndex.get(2));
     }
 
-    @Step("Finish checkout")
+    @Step("Press the finish button")
     public void finishCheckout() throws InterruptedException, IOException {
         wait.until(ExpectedConditions.elementToBeClickable(ContinueButton));
         ContinueButton.click();

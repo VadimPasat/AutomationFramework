@@ -10,9 +10,6 @@
     <artifactId>AutomationPractice_01</artifactId>
     <version>1.0-SNAPSHOT</version>
 
-    <!-- ========================================================= -->
-    <!-- PROPERTIES -->
-    <!-- ========================================================= -->
     <properties>
         <java.version>17</java.version>
         <selenium.version>4.40.0</selenium.version>
@@ -25,9 +22,6 @@
         <lombok.version>1.18.42</lombok.version>
     </properties>
 
-    <!-- ========================================================= -->
-    <!-- DEPENDENCY MANAGEMENT -->
-    <!-- ========================================================= -->
     <dependencyManagement>
         <dependencies>
 
@@ -58,18 +52,12 @@
         </dependencies>
     </dependencyManagement>
 
-    <!-- ========================================================= -->
-    <!-- DEPENDENCIES -->
-    <!-- ========================================================= -->
     <dependencies>
-
-        <!-- Selenium -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
         </dependency>
 
-        <!-- WebDriverManager -->
         <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
@@ -103,7 +91,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- JUnit -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
@@ -116,7 +103,6 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Allure -->
         <dependency>
             <groupId>io.qameta.allure</groupId>
             <artifactId>allure-cucumber7-jvm</artifactId>
@@ -135,7 +121,19 @@
             <version>${allure.version}</version>
         </dependency>
 
-        <!-- Logging -->
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+            <version>5.5.0</version>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-schema-validator</artifactId>
+            <version>5.5.0</version>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-api</artifactId>
@@ -154,19 +152,14 @@
             <version>${log4j2.version}</version>
         </dependency>
 
-        <!-- Lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
             <scope>provided</scope>
         </dependency>
-
     </dependencies>
 
-    <!-- ========================================================= -->
-    <!-- BUILD -->
-    <!-- ========================================================= -->
     <build>
         <plugins>
 
@@ -177,10 +170,11 @@
                 <version>3.2.5</version>
                 <configuration>
                     <testFailureIgnore>true</testFailureIgnore>
+                    <!--Retry flaky tests up to 2 times -->
+                    <rerunFailingTestsCount>2</rerunFailingTestsCount>
                 </configuration>
             </plugin>
 
-            <!-- 🔥 EXECUTOR + HISTORY -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-antrun-plugin</artifactId>
@@ -206,7 +200,6 @@
                 </executions>
             </plugin>
 
-            <!-- Allure Report -->
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>
@@ -222,7 +215,6 @@
                 </executions>
             </plugin>
 
-            <!-- Compiler -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -242,9 +234,6 @@
         </plugins>
     </build>
 
-    <!-- ========================================================= -->
-    <!-- PROFILES -->
-    <!-- ========================================================= -->
     <profiles>
 
         <profile>

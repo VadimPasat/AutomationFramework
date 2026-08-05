@@ -29,8 +29,6 @@ public class ConfigFileReader {
         }
     }
 
-    // ================= ENV =================
-
     private String getEnv() {
         String env = System.getProperty("env");
 
@@ -42,15 +40,15 @@ public class ConfigFileReader {
         return env;
     }
 
-    public String getBaseUrl() {
-        String key = "base.url." + getEnv();
+    public String getBaseUiUrl() {
+        String key = "base.ui.url." + getEnv();
         String url = properties.getProperty(key);
 
         if (url == null || url.isBlank()) {
-            throw new RuntimeException("Base URL not found for key: " + key);
+            throw new RuntimeException("Base UI URL not found for key: " + key);
         }
 
-        log.info("Using BASE URL: {}", url);
+        log.info("Using UI BASE URL: {}", url);
         return url;
     }
 
@@ -59,14 +57,13 @@ public class ConfigFileReader {
         String url = properties.getProperty(key);
 
         if (url == null || url.isBlank()) {
-            throw new RuntimeException("Base URL not found for key: " + key);
+            throw new RuntimeException("Base API URL not found for key: " + key);
         }
 
-        log.info("Using BASE URL: {}", url);
+        log.info("Using API BASE URL: {}", url);
         return url;
     }
 
-    // ================= DRIVER =================
     public String getDriverPath() {
         String driverPath = properties.getProperty("driverPath");
 
@@ -78,13 +75,28 @@ public class ConfigFileReader {
     }
 
     public long getImplicitlyWait() {
-        String value = properties.getProperty("implicitlyWait", "30");
+        String value = properties.getProperty("implicitlyWait", "10");
 
         try {
             return Long.parseLong(value);
         } catch (NumberFormatException e) {
             throw new RuntimeException("Invalid implicitlyWait value: " + value);
         }
+    }
+
+    public long getExplicitWait() {
+        String value = properties.getProperty("explicitWait", "15");
+
+        try {
+            return Long.parseLong(value);
+        } catch (NumberFormatException e) {
+            log.warn("Invalid explicitWait value: {}, using default 15", value);
+            return 15;
+        }
+    }
+
+    public String getPageLoadStrategy() {
+        return properties.getProperty("pageLoadStrategy", "NORMAL").toUpperCase();
     }
 
     public DriverType getBrowser() {
@@ -113,23 +125,20 @@ public class ConfigFileReader {
     }
 
     public String getEnvironment() {
-        String driverPath = properties.getProperty("env");
+        String getEnv = properties.getProperty("env");
 
-        if (driverPath == null || driverPath.isBlank()) {
+        if (getEnv == null || getEnv.isBlank()) {
             throw new RuntimeException("Environment is not specified in config.properties");
         }
-
-        return driverPath;
+        return getEnv;
     }
-
-    // ================= SCREENSHOT =================
 
     public String getScreenShotSaveDirectoryPath() {
         return properties.getProperty("screenShotsPath", "screenshots").trim();
     }
 
     public boolean confirmScreenShot() {
-        return Boolean.parseBoolean(
+        return !Boolean.parseBoolean(
                 properties.getProperty("takeScreenShot", "true").trim()
         );
     }

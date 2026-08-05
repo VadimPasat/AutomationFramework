@@ -1,6 +1,7 @@
 package com.endava.automation.atf.page;
 
 import com.endava.automation.atf.utils.AllureUtils;
+import io.qameta.allure.Step;
 import lombok.extern.log4j.Log4j2;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.StaleElementReferenceException;
@@ -31,10 +32,10 @@ public class DeleteProductFromCart extends AbstractPage {
         super(driver);
     }
 
-    /**
-     * Deletes all products from the cart page.
-     * @return number of removed items
-     */
+
+    //Deletes all products from the cart page.
+    //return number of removed items
+    @Step("Delete all products from the cart")
     public int deleteAllProducts() {
         int removed = 0;
 
@@ -76,9 +77,11 @@ public class DeleteProductFromCart extends AbstractPage {
         return removed;
     }
 
+    @Step("Wait until the cart badge disappears")
     private void waitUntilCartBadgeDisappears() {
         try {
-            // badge disappears when cart empty; if it doesn't exist, this will throw -> handled
+            // badge disappears when cart empty;
+            // if it doesn't exist, this will throw -> handled
             wait.until(ExpectedConditions.invisibilityOf(cartBadge));
         } catch (Exception ignored) {
             // already gone / not present — that's OK
@@ -86,6 +89,7 @@ public class DeleteProductFromCart extends AbstractPage {
     }
 
     // If you still need this helper elsewhere
+    @Step("Check if the cart is not empty")
     public boolean isCartNotEmpty() {
         try {
             return cartBadge != null && cartBadge.isDisplayed();

@@ -2,6 +2,8 @@ package com.endava.automation.atf.hook;
 
 import com.endava.automation.atf.context.ScenarioContext;
 import com.endava.automation.atf.manager.DriverFactory;
+import com.endava.automation.atf.screenshot.ScreenShot;
+import com.endava.automation.atf.screenshot.ScreenshotType;
 import com.endava.automation.atf.utils.AllureHistoryManager;
 import io.cucumber.java.After;
 import io.cucumber.java.AfterAll;
@@ -13,12 +15,13 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
 import java.io.ByteArrayInputStream;
+import java.nio.file.Path;
 
 @Log4j2
 public class AfterHook {
 
     private static final String DRIVER_KEY = "driver";
-    private final DriverFactory driverFactory = new DriverFactory();
+    private static final String SCREENSHOT_FOLDER_KEY = "screenshotFolder";
 
     @After(order = 1)
     public void attachScreenshotOnFailure(Scenario scenario) {
@@ -30,6 +33,22 @@ public class AfterHook {
 
         try {
             if (scenario.isFailed()) {
+                // Get scenario folder
+                String folderName = ctx.get(SCREENSHOT_FOLDER_KEY, String.class);
+
+                if (folderName != null) {
+                    // Save full page screenshot to scenario folder
+                    Path screenshotPath = ScreenShot.makeScreenShot(
+                        ScreenshotType.FULL_PAGE,
+                        driver,
+                        folderName,
+                        "FAILURE_" + scenario.getName(),
+                        null
+                    );
+                    log.info("Failure screenshot saved to: {}", screenshotPath);
+                }
+
+                // Also attach to Allure for immediate viewing
                 byte[] screenshot = ((TakesScreenshot) driver)
                         .getScreenshotAs(OutputType.BYTES);
 
@@ -48,7 +67,7 @@ public class AfterHook {
     @After(order = 0)
     public void tearDown() {
         try {
-            driverFactory.quitDriver();
+            DriverFactory.getInstance().quitDriver();
         } catch (Exception e) {
             log.error("Error quitting driver", e);
         } finally {
@@ -57,8 +76,10 @@ public class AfterHook {
             log.info("ScenarioContext cleared");
         }
     }
+
     @AfterAll
     public static void persistHistory() {
         AllureHistoryManager.saveHistory();
+        log.info("Allure history saved");
     }
 }

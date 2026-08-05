@@ -87,8 +87,7 @@ public class AddProductToCart extends AbstractPage {
                 wait.until(ExpectedConditions.elementToBeClickable(addBtn)).click();
                 log.info("Added product {} ('{}')", i + 1, name);
             } catch (Exception e) {
-                log.info("Added product {} (name not resolved)", i + 1);
-                log.debug("Failed to resolve name/click for product index {}", i + 1, e);
+                log.warn("Failed to add product {}", i + 1, e);
             }
         }
 
@@ -110,9 +109,8 @@ public class AddProductToCart extends AbstractPage {
         }
     }
 
-    /**
-     * Reads the cart badge (top-right). Returns the integer count or 0 if absent.
-     */
+    //Reads the cart badge (top-right). Returns the integer count or 0 if absent.
+
     public int getBadgeCount() {
         try {
             String txt = cartBadge.getText().trim();
@@ -122,10 +120,10 @@ public class AddProductToCart extends AbstractPage {
         }
     }
 
-    /**
-     * Returns the count of items listed in the cart page.
-     * Assumes you are already on the cart page.
-     */
+
+    //Returns the count of items listed in the cart page.
+    //Assumes you are already on the cart page.
+
     @Step("Extract number of items")
     public int getNumberOfItems() {
         try {
@@ -136,10 +134,8 @@ public class AddProductToCart extends AbstractPage {
         return cartItems == null ? 0 : cartItems.size();
     }
 
-    /**
-     * Verifies inside the cart page that total quantity equals expected.
-     * SauceDemo typically has "1" per item, but this sums whatever is displayed.
-     */
+    //Verifies inside the cart page that total quantity equals expected.
+    //SauceDemo typically has "1" per item, but this sums whatever is displayed.
     @Step("Verify the cart quantities")
     public boolean verifyCartPageQuantities(int expected) {
         int sum = 0;

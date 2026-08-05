@@ -39,7 +39,7 @@ public class ApiGetRequestSteps {
         response = given()
                 .get(endpoint + "/users");
         log.info("GET request executed → {}/users", endpoint);
-}
+    }
 
     @Then("the response status code should be {int}")
     public void verifyResponseStatusCode(int expectedStatusCode) {
