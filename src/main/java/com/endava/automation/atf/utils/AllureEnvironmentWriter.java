@@ -26,7 +26,6 @@ public final class AllureEnvironmentWriter {
             Properties properties =
                     new Properties();
 
-            // FRAMEWORK CONFIGURATION
             properties.setProperty(
                     "Browser",
                     systemOrConfig(
@@ -69,6 +68,15 @@ public final class AllureEnvironmentWriter {
                     systemOrConfig(
                             "tester",
                             "Vadim Pasat"
+                    )
+            );
+
+            // EXECUTION METADATA
+            properties.setProperty(
+                    "Project Name",
+                    systemOrConfig(
+                            "project.name",
+                            "ATF"
                     )
             );
 

@@ -21,7 +21,7 @@ public class APITests {
             System.getenv().getOrDefault("REQRES_API_KEY", ""); //FIXED
 
 
-    private static final String BASE_URL = System.getenv("BASE_URL") != null
+    private static final String BASE_API_URL = System.getenv("BASE_URL") != null
             ? System.getenv("BASE_URL")
             : FileReaderManager.getInstance()
             .getConfigFileReader()
@@ -36,7 +36,7 @@ public class APITests {
             throw new RuntimeException("API_KEY is not set. Please export a valid ReqRes API key.");
         }
 
-        RestAssured.baseURI = BASE_URL;
+        RestAssured.baseURI = BASE_API_URL;
 
         RestAssured.requestSpecification = new RequestSpecBuilder()
                 .addHeader("x-api-key", API_KEY)

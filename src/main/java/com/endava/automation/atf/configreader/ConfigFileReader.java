@@ -29,7 +29,6 @@ public class ConfigFileReader {
         }
     }
 
-    // ================= ENV =================
     private String getEnv() {
         String env = System.getProperty("env");
 
@@ -42,7 +41,7 @@ public class ConfigFileReader {
     }
 
     public String getBaseUiUrl() {
-        String key = "base.url." + getEnv();
+        String key = "base.ui.url." + getEnv();
         String url = properties.getProperty(key);
 
         if (url == null || url.isBlank()) {
@@ -65,7 +64,6 @@ public class ConfigFileReader {
         return url;
     }
 
-    // ================= DRIVER =================
     public String getDriverPath() {
         String driverPath = properties.getProperty("driverPath");
 
@@ -127,22 +125,20 @@ public class ConfigFileReader {
     }
 
     public String getEnvironment() {
-        String driverPath = properties.getProperty("env");
+        String getEnv = properties.getProperty("env");
 
-        if (driverPath == null || driverPath.isBlank()) {
+        if (getEnv == null || getEnv.isBlank()) {
             throw new RuntimeException("Environment is not specified in config.properties");
         }
-
-        return driverPath;
+        return getEnv;
     }
 
-    // ================= SCREENSHOT =================
     public String getScreenShotSaveDirectoryPath() {
         return properties.getProperty("screenShotsPath", "screenshots").trim();
     }
 
     public boolean confirmScreenShot() {
-        return Boolean.parseBoolean(
+        return !Boolean.parseBoolean(
                 properties.getProperty("takeScreenShot", "true").trim()
         );
     }

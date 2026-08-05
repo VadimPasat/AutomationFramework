@@ -44,7 +44,6 @@ public class DriverFactory {
         if (!isAlive(driver)) {
             log.info("Creating new driver for thread: {}", Thread.currentThread().getName());
             DRIVER.remove();
-
             // Retry driver creation up to 3 times
             int maxRetries = 3;
             int attempt = 0;
@@ -72,7 +71,6 @@ public class DriverFactory {
                     }
                 }
             }
-
             // All retries failed
             log.error("Failed to create driver after {} attempts", maxRetries);
             throw new RuntimeException("Could not create WebDriver after " + maxRetries + " attempts", lastException);

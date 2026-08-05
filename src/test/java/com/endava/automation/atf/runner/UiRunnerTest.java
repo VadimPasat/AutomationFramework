@@ -1,7 +1,7 @@
 package com.endava.automation.atf.runner;
 
 import com.endava.automation.atf.utils.AllureSetup;
-import com.endava.automation.atf.utils.JUnitPropertiesManager;
+
 import org.junit.platform.suite.api.*;
 
 import static io.cucumber.junit.platform.engine.Constants.*;

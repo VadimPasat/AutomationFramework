@@ -53,10 +53,6 @@ public abstract class AbstractPage {
         this.folder = folderName;
     }
 
-    public WebDriver getDriver() {
-        return driver;
-    }
-
     @Step("Take screenshot: {name}")
     public void takeScreenshot(String name) {
         ScreenShot.makeScreenShot(
@@ -90,16 +86,11 @@ public abstract class AbstractPage {
         );
     }
 
-
-    //Wait for page to be fully loaded (document ready + AJAX complete)
     @Step("Wait for page to fully load")
     protected void waitForPageFullyLoaded() {
         wait.until(CustomWaitConditions.pageFullyLoaded());
         log.debug("Page fully loaded");
     }
-
-
-    //Wait for jQuery AJAX calls to complete
 
     protected void waitForAjaxComplete() {
         wait.until(CustomWaitConditions.jQueryAjaxComplete());
@@ -111,7 +102,6 @@ public abstract class AbstractPage {
         wait.until(CustomWaitConditions.elementStopsMoving(element));
         log.debug("Element stopped moving");
     }
-
 
     //Wait for Angular to be ready
     protected void waitForAngularReady() {

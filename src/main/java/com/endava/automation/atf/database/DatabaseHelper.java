@@ -11,7 +11,6 @@ import java.util.Map;
 
 //Database helper utility for validating backend data state.
 //Supports common SQL operations for test validation.
-
 @Log4j2
 public final class DatabaseHelper {
 

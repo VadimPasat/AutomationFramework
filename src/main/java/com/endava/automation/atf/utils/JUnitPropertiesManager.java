@@ -22,7 +22,6 @@ public final class JUnitPropertiesManager {
         int threadCount =
                 cfg.getThreadCount();
 
-        // ENABLE / DISABLE PARALLEL EXECUTION
         System.setProperty(
                 "cucumber.execution.parallel.enabled",
                 String.valueOf(parallelExecution)
@@ -70,7 +69,7 @@ public final class JUnitPropertiesManager {
 
         // LOG CONFIGURATION
         log.info("""
-                        
+
                         =====================================================
                         JUNIT / CUCUMBER PARALLEL CONFIGURATION
                         =====================================================

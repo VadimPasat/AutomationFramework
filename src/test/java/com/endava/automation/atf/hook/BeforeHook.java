@@ -31,7 +31,7 @@ public class BeforeHook {
         if (testRunFolder == null) {
             testRunFolder = DataGenerator.testRunFolderGenerator();
             CreateFolder.createFolder(testRunFolder);
-            log.info("✅ Test run folder created: {}", testRunFolder);
+            log.info("Test run folder created: {}", testRunFolder);
         }
         return testRunFolder;
     }
@@ -60,7 +60,7 @@ public class BeforeHook {
         WebDriver driver = DriverFactory.getInstance().getDriver();
         ctx.set(DRIVER_KEY, driver);
 
-        log.info("UI Test → WebDriver initialized for scenario: {}", scenario.getName());
+        log.info("UI Test -> WebDriver initialized for scenario: {}", scenario.getName());
     }
 
     //API SETUP
@@ -94,7 +94,7 @@ public class BeforeHook {
         ctx.set("BASE_URL", baseApiUrl);
 
         log.info("""
-                ✅ API Test Setup Complete
+                   API Test Setup Complete
                 ➡ Base URL: %s
                 ➡ API Key Loaded Successfully
                 """.formatted(baseApiUrl));

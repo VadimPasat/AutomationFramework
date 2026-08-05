@@ -28,7 +28,7 @@ public final class ScreenshotUtils {
                                       WebDriver driver,
                                       String customName) {
 
-        if (!CONFIG.confirmScreenShot()) return null;
+        if (CONFIG.confirmScreenShot()) return null;
 
         try {
             String name = (customName != null && !customName.isBlank())
@@ -53,7 +53,7 @@ public final class ScreenshotUtils {
     public static Path takeFullPageScreenshot(String folder,
                                               WebDriver driver,
                                               String customName) {
-        if (!CONFIG.confirmScreenShot()) return null;
+        if (CONFIG.confirmScreenShot()) return null;
         try {
             String name = (customName != null && !customName.isBlank())
                     ? "FULL_" + customName
@@ -82,7 +82,7 @@ public final class ScreenshotUtils {
                                              WebElement element,
                                              String customName) {
 
-        if (!CONFIG.confirmScreenShot()) return null;
+        if (CONFIG.confirmScreenShot()) return null;
 
         if (element == null) {
             throw new IllegalArgumentException("Element cannot be null");
